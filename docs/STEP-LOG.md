@@ -15,6 +15,13 @@ A short diary. Add one entry at the end of every work session, newest at the top
 
 ---
 
+### 2026-12-17 · Tooling · Rinos (with Claude Code)
+- **Did:** added AGENTS.md and CLAUDE.md (agent rules); added CI for docs and commit checks, and a PR template.
+- **Result:** every PR is checked for DEC/BUG log consistency, broken links, commit format and agent tags.
+- **Decisions:** DEC-003 accepted. DEC-002 still proposed.
+- **Bugs:** none
+- **Next:** S1, decide DEC-002, then add a native build job to CI.
+
 ### 2026-12-16 · Planning · Rayid
 - **Did:** chose to continue with 64-bit rBPF; wrote the 8-step roadmap; set up this documentation set.
 - **Result:** plan ready to start S1.

@@ -48,7 +48,7 @@ Several people work in parallel, so IDs can clash.
 ## 5. Git workflow
 
 - **Never commit directly to `main`.** Every change goes through a pull request.
-- Branch names: `s<N>-<short-topic>` for step work (e.g. `s4-yield`), `bug-<NNN>-<topic>` for bug fixes, `docs-<topic>` for docs-only changes.
+- Branch names: `s<N>-<short-topic>` for step work (e.g. `s4-yield`), `bug-<NNN>-<topic>` for bug fixes, `docs-<topic>` for docs-only changes, `ci-<topic>` for CI and tooling.
 - One logical change per commit. Keep PRs small enough to review in about 15 minutes.
 - Commit message format (from docs/README.md):
 
@@ -82,6 +82,10 @@ These apply once source code exists. Where a rule needs a decision first, it is 
 ## 7. Testing and verification
 
 - Before saying a task is done, build and run the relevant tests on `native` and report the command and its real output.
+- CI (`.github/workflows/checks.yml`, DEC-003) runs on every PR. Run the same checks locally before you push:
+  - `python3 scripts/check_repo.py docs`: DEC/BUG index tables match the entries, no duplicate IDs, no broken relative links.
+  - `python3 scripts/check_repo.py commits origin/main HEAD`: commit subjects use the format above and carry no agent tags.
+- PR descriptions follow `.github/pull_request_template.md`.
 - Once S4 exists, the slice test runs on **every** commit (locally and in CI).
 - If a test fails, say so with the output. Never mark it passed, skip it, weaken an assertion or delete a test to make CI green. If a test must change, explain why in the PR.
 - **Measurements (S3, S8):** every number in the docs or report must come with the exact command, commit hash, board and build flags used, so anyone can reproduce it. No estimated or invented numbers.

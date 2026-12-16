@@ -14,6 +14,7 @@ Status words:
 |---|---|---|---|---|
 | DEC-001 | Use 64-bit rBPF for now, not a 32-bit version | Accepted | 2026-12-16 | All |
 | DEC-002 | Which RIOT release to pin | Proposed | | S1 |
+| DEC-003 | CI checks docs and commits now, build and tests after S1 | Accepted | 2026-12-17 | All |
 
 ---
 
@@ -59,6 +60,35 @@ Status words:
 **What it costs us:**
 
 **When to look at this again:**
+
+---
+
+## DEC-003: CI checks docs and commits now, build and tests after S1
+
+- **Status:** Accepted
+- **Date:** 2026-12-17
+- **Decided by:** Rinos
+- **Step:** All steps
+
+**The question:** What should CI check, and with which tools, while the repo has no code yet?
+
+**Background:**
+- Many contributors and their agents work in parallel. The rules in AGENTS.md and docs/README.md (ID numbers, index tables, commit format, no agent tags) are easy to break by accident.
+- There is no source code yet, and the RIOT release is not pinned (DEC-002), so a build job has nothing to build.
+
+**Options we looked at:**
+1. **Wait until S1 and add CI with the build.** Nothing to maintain now, but nothing catches docs or commit mistakes either.
+2. **Docs and commit checks now, using only `actions/checkout` and the Python standard library.** No third-party actions or packages to trust or update. The checks are one script that anyone can run locally.
+3. **Docs checks with third-party tools** (markdownlint, lychee, commitlint). More features, but more dependencies, and they don't know our DEC/BUG rules anyway.
+
+**What we chose and why:** Option 2. GitHub Actions runs `scripts/check_repo.py` on every pull request and every push to `main`. It checks that:
+- every DEC/BUG entry has a matching row in its index table, with the same status, and no ID is used twice;
+- relative links in `.md` files point to files that exist;
+- every non-merge commit in a pull request starts with `S1:`–`S8:`, `docs:`, `ci:` or `chore:`, and has no agent attribution (`Co-Authored-By:`, "Generated with ..."). The PR title and description are checked for agent tags too.
+
+**What it costs us:** We maintain our own small script. The checks are only as good as the script; for example it does not check spelling or external links.
+
+**When to look at this again:** At the end of S1, add a job that builds on `native` (and runs the slice test once S4 exists). Write that as a new decision with the pinned RIOT release.
 
 ---
 
