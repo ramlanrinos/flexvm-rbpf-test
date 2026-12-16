@@ -1,0 +1,45 @@
+name: Bug
+description: Something behaves wrong (tracks a BUG-xxx entry).
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Every bug also gets a `BUG-xxx` entry in `docs/BUGS.md` (docs/README.md rule 3). Write it as soon as you find the bug.
+  - type: dropdown
+    id: step
+    attributes:
+      label: Roadmap step
+      options: [S1, S2, S3, S4, S5, S6, S7, S8]
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where
+      description: Board (native / Renode / nRF52840), file and function if known, commit hash.
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens
+      description: Paste the error or wrong output.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should happen
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: How to make it happen again
+      value: |
+        1.
+        2.
+    validations:
+      required: true
