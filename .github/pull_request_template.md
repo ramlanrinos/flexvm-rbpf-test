@@ -4,6 +4,7 @@
 
 ## Links
 
+- **Closes:** #<!-- issue number; every PR closes at least one issue -->
 - **Step:** <!-- S1–S8, or "none" for docs/ci/chore -->
 - **Decisions:** <!-- DEC-xxx this work depends on (must be Accepted), or "none" -->
 - **Bugs:** <!-- BUG-xxx found or fixed, or "none" -->
@@ -18,6 +19,7 @@
 
 ## Definition of done (AGENTS.md section 11)
 
+- [ ] The PR closes its issue (`Closes #n`), and the issue is on the project board.
 - [ ] Every design choice used is an `Accepted` DEC, referenced in the commits.
 - [ ] Any bug found has a BUG entry; any bug fixed has cause, fix and "how we checked" filled in.
 - [ ] Builds on `native` with no new warnings (once code exists).

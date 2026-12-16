@@ -64,6 +64,21 @@ Several people work in parallel, so IDs can clash.
 - Agents do not commit or push unless the human asked them to.
 - Rebase your branch on `main` before opening a PR; resolve conflicts in `docs/` by keeping **both** entries (see section 4).
 
+### Issues and the project board
+
+- **Every piece of work starts as an issue.** Use the templates in `.github/ISSUE_TEMPLATE/` (Task, Decision, Bug). Blank issues are turned off.
+- Keep tasks small: about 1–2 days of work, one PR each. If a task grows, split it into new issues.
+- Every issue gets a step label (`S1`–`S8`), a type label (`task`, `decision`, `bug`, `ci`, `documentation`) and the step's milestone (e.g. `S1: Set up`). New issues are added to the [FlexVM Roadmap](https://github.com/users/ramlanrinos/projects/5) board automatically, in `Backlog`.
+- Board columns:
+  - `Backlog`: not started, or still blocked.
+  - `Ready`: every blocker is closed; anyone may pick it up.
+  - `In progress`: someone is working on it. Assign yourself first, so two people don't take the same task. Linking a PR moves the card here automatically.
+  - `In review`: the PR is open and waiting for review.
+  - `Done`: set automatically when the PR is merged or the issue is closed.
+- Dependencies are written in the issue body as `Blocked by #n`. When the last blocker closes, move the card from `Backlog` to `Ready`. Do not start an issue whose blockers are still open, and never build on a `decision` issue that is not `Accepted` yet.
+- The branch name includes the issue number, e.g. `s1-12-toolchain-guide`. The PR description says `Closes #n`, so merging the PR closes the issue and moves the card to `Done`.
+- Agents may create and comment on issues when the human asked for it. Agents do not close issues by hand, change other people's assignments, or edit the board's settings.
+
 ## 6. Code rules
 
 These apply once source code exists. Where a rule needs a decision first, it is marked.
@@ -120,6 +135,7 @@ When you stop, leave the work in a clean state (committed on a branch or clearly
 
 ## 11. Definition of done (checklist for every PR)
 
+- [ ] The PR closes its issue (`Closes #n`), and the issue is on the project board.
 - [ ] Every design choice used is an `Accepted` DEC, referenced in the commits.
 - [ ] Any bug found has a BUG entry; any bug fixed has cause, fix and "how we checked" filled in.
 - [ ] Builds on `native` with no new warnings.

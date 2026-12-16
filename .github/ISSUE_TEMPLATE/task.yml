@@ -1,0 +1,41 @@
+name: Task
+description: A small piece of roadmap work (aim for 1–2 days at most).
+labels: ["task"]
+body:
+  - type: dropdown
+    id: step
+    attributes:
+      label: Roadmap step
+      description: Which step in docs/ROADMAP.md does this belong to? Also add the matching S1–S8 label.
+      options: [S1, S2, S3, S4, S5, S6, S7, S8, "none (tooling)"]
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What should be true when this is done? One or two sentences.
+    validations:
+      required: true
+  - type: textarea
+    id: todo
+    attributes:
+      label: To do
+      description: A short checklist.
+      value: |
+        - [ ]
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: Done when
+      description: How a reviewer can check it, e.g. a command and its expected output.
+    validations:
+      required: true
+  - type: textarea
+    id: links
+    attributes:
+      label: Depends on / decisions
+      description: Issues that must close first (`Blocked by #n`) and DEC-xxx entries this needs (they must be Accepted before building).
+      placeholder: "Blocked by #\nNeeds DEC-"

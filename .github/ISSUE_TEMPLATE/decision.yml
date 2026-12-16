@@ -1,0 +1,43 @@
+name: Decision
+description: A design choice that must be made before building (tracks a DEC-xxx entry).
+labels: ["decision"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The decision itself lives in `docs/DECISIONS.md`. This issue tracks the discussion.
+        Agents may write the entry as `Proposed`; only a human sets it to `Accepted` (AGENTS.md section 3).
+  - type: dropdown
+    id: step
+    attributes:
+      label: Roadmap step
+      options: [S1, S2, S3, S4, S5, S6, S7, S8, All]
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: The question
+      description: What do we need to choose?
+    validations:
+      required: true
+  - type: textarea
+    id: options
+    attributes:
+      label: Options to look at
+      description: Known options, with good and bad points if you have them.
+  - type: textarea
+    id: blocks
+    attributes:
+      label: What this blocks
+      description: Issues that cannot start until this is Accepted.
+      placeholder: "Blocks #"
+  - type: textarea
+    id: done
+    attributes:
+      label: Done when
+      value: |
+        - [ ] DEC-xxx entry written in docs/DECISIONS.md (index row + entry), merged by PR
+        - [ ] Status set to Accepted (or Rejected) by a named human
+    validations:
+      required: true

@@ -15,6 +15,13 @@ A short diary. Add one entry at the end of every work session, newest at the top
 
 ---
 
+### 2026-12-17 · S1 planning · Rinos (with Claude Code)
+- **Did:** protected `main` with a ruleset; split S1 into 8 issues (#3–#10) with labels and the `S1: Set up` milestone; made the FlexVM Roadmap board; added issue templates.
+- **Result:** #3–#6 are Ready (DEC-002, repo layout decision, toolchain guide, .gitignore); #7–#10 wait on them.
+- **Decisions:** none new. DEC-002 tracked in #3; repo layout decision tracked in #4.
+- **Bugs:** none
+- **Next:** pick up #3–#6.
+
 ### 2026-12-17 · Tooling · Rinos (with Claude Code)
 - **Did:** added AGENTS.md and CLAUDE.md (agent rules); added CI for docs and commit checks, and a PR template.
 - **Result:** every PR is checked for DEC/BUG log consistency, broken links, commit format and agent tags.
