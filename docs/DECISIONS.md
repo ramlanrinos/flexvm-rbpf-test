@@ -15,6 +15,7 @@ Status words:
 | DEC-001 | Use 64-bit rBPF for now, not a 32-bit version | Accepted | 2026-12-16 | All |
 | DEC-002 | Which RIOT release to pin | Proposed | | S1 |
 | DEC-003 | CI checks docs and commits now, build and tests after S1 | Accepted | 2026-12-17 | All |
+| DEC-004 | How RIOT and Femto-Container are included, and the folder layout | Proposed | 2026-12-17 | S1 |
 
 ---
 
@@ -89,6 +90,52 @@ Status words:
 **What it costs us:** We maintain our own small script. The checks are only as good as the script; for example it does not check spelling or external links.
 
 **When to look at this again:** At the end of S1, add a job that builds on `native` (and runs the slice test once S4 exists). Write that as a new decision with the pinned RIOT release.
+
+---
+
+## DEC-004: How RIOT and Femto-Container are included, and the folder layout
+
+- **Status:** Proposed
+- **Date:** 2026-12-17
+- **Decided by:**
+- **Step:** S1
+
+**The question:** How do we bring RIOT and the Femto-Container interpreter into this repo, and where do our own files go (BPF programs, tests, changes to upstream code, scripts, results)?
+
+**Background:** (checked on 2026-12-17)
+- The RIOT release is chosen in DEC-002. No RIOT release contains Femto-Containers (see DEC-002), so we add them ourselves.
+- The interpreter we change in S4–S6 is not in RIOT. It is the small `future-proof-iot/Femto-Container` library (`src/jumptable.c` 11.8 KB, `src/bpf.c`, `src/verify.c`, plus `include/`). Its newest commit is `6987a20c` from 2022-04-14; nothing has changed upstream since. Its `LICENSE` file is MIT.
+- RIOT 2026.10 can use code from outside its own tree: `EXTERNAL_PKG_DIRS` (packages) and `EXTERNAL_MODULE_DIRS` (modules) in `Makefile.include`. Its package system applies `pkg/<name>/patches/*.patch` automatically (`pkg/pkg.mk`), and `PKG_SOURCE_LOCAL_<NAME>` points a package at a local checkout for development.
+- AGENTS.md section 6: upstream changes stay minimal and marked `/* FlexVM: ... (DEC-xxx) */`; PRs should take about 15 minutes to review.
+
+**Options we looked at:**
+1. **RIOT fork as a submodule, our interpreter changes as commits on a branch of that fork.** Bad: the interpreter is not in RIOT, so this does not hold our changes on its own. Every change needs a PR in the fork plus a submodule bump here, so reviewers see a hash change, not code.
+2. **RIOT submodule (unchanged) + our own Femto-Container package in this repo, with our changes as `.patch` files in its `patches/` folder.** RIOT applies them on every build, no script needed. Good: upstream code stays untouched and the patches are a clean list of our changes. Bad: reviewers read diffs of patch files, which is hard for a project whose main work is editing the interpreter. Every edit means: change the checkout, `git format-patch`, commit the patch.
+3. **Work inside a RIOT fork; this repo only holds docs and tests.** Bad: code and docs in two repos, so the "docs in the same PR as the code" rule cannot work. Same problem as option 1 for the interpreter.
+4. **Download script that fetches RIOT at a fixed version** (not tracked in git). Good: nothing big in git. Bad: the pin lives in a script instead of git; our own script to maintain; no gain over a shallow submodule.
+5. **RIOT submodule (unchanged) + a copy of the Femto-Container library in this repo, built as a RIOT external module.** First commit: the library at `6987a20c`, unchanged. After that our changes are ordinary commits, marked `/* FlexVM: */`. Good: PRs show plain C diffs of `jumptable.c` next to the slice test that checks them; `git diff <import commit> -- femto-container/` lists every change we made. Bad: a copy of upstream code in our repo; if upstream changes we merge by hand (unlikely, nothing since 2022).
+
+**What we chose and why:** Not decided yet. Proposal: **option 5.** The interpreter is the core of this project, so changes to it should be as easy to review as possible. The library is small and inactive upstream, so the usual cost of keeping a copy is low. RIOT itself stays an unchanged, shallow submodule.
+
+Proposed layout:
+
+```
+RIOT/              git submodule at the DEC-002 release, shallow. Never edited.
+femto-container/   Femto-Container library copied from upstream 6987a20c (MIT, LICENSE kept).
+                   Our changes are marked /* FlexVM: ... (DEC-xxx) */. Built as a RIOT external module.
+  UPSTREAM.md      Source URL, commit, date copied, how to list our changes.
+tests/<name>/      RIOT test applications, one folder each (Makefile + main.c), e.g. the port of the
+                   fork's tests/pkg_femto-container, and later the slice test (S4).
+bpf/               BPF container sources (*.c), built with clang into .bin. Build outputs not committed.
+scripts/           Repo tools (check_repo.py today; later build and test runners).
+docs/              Docs (as now). Measurements and results in docs/results/.
+```
+
+If RIOT itself ever needs a change, that needs its own decision first.
+
+**What it costs us:** A copy of upstream code in our repo (`src/` is 16.5 KB, plus headers and build files). We cannot pick up upstream fixes automatically. Developers need `git submodule update --init` after cloning.
+
+**When to look at this again:** If upstream Femto-Container becomes active again, or we need to send our changes upstream, consider option 2 (turn our commits into patch files). If DEC-002 falls back to the 2022 fork (option 3 there), this layout must be checked again.
 
 ---
 
