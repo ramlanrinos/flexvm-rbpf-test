@@ -15,6 +15,13 @@ A short diary. Add one entry at the end of every work session, newest at the top
 
 ---
 
+### 2026-12-17 · S1 · Rinos (with Claude Code)
+- **Did:** researched which RIOT to pin (#3) and how to include RIOT and Femto-Container (#4).
+- **Result:** no RIOT release contains Femto-Containers; they exist only in the author's 2022 fork. The interpreter is the small Femto-Container library, unchanged since 2022.
+- **Decisions:** DEC-002 options filled in (proposal: RIOT 2026.10). DEC-004 written (proposal: RIOT submodule + copy of the library). Both still `Proposed`.
+- **Bugs:** none
+- **Next:** a human accepts or changes DEC-002 and DEC-004; then #7 adds RIOT and ports the package and test.
+
 ### 2026-12-17 · S1 planning · Rinos (with Claude Code)
 - **Did:** protected `main` with a ruleset; split S1 into 8 issues (#3–#10) with labels and the `S1: Set up` milestone; made the FlexVM Roadmap board; added issue templates.
 - **Result:** #3–#6 are Ready (DEC-002, repo layout decision, toolchain guide, .gitignore); #7–#10 wait on them.

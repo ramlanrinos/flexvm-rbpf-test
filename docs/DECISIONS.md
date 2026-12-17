@@ -13,7 +13,7 @@ Status words:
 | ID | Title | Status | Date | Step |
 |---|---|---|---|---|
 | DEC-001 | Use 64-bit rBPF for now, not a 32-bit version | Accepted | 2026-12-16 | All |
-| DEC-002 | Which RIOT release to pin | Proposed | | S1 |
+| DEC-002 | Which RIOT release to pin | Proposed | 2026-12-17 | S1 |
 | DEC-003 | CI checks docs and commits now, build and tests after S1 | Accepted | 2026-12-17 | All |
 
 ---
@@ -47,19 +47,31 @@ Status words:
 ## DEC-002: Which RIOT release to pin
 
 - **Status:** Proposed
-- **Date:**
+- **Date:** 2026-12-17
 - **Decided by:**
 - **Step:** S1
 
 **The question:** Which RIOT release do we build on?
 
-**Options we looked at:** (fill in during S1, for example the latest stable release vs. the `master` branch)
+**Background:** (checked on 2026-12-17 against the GitHub repositories, not from memory)
+- **No RIOT release contains Femto-Containers.** `pkg/femto-container` does not exist in any release tag from 2022.07 to 2026.10, or on `master`. The ROADMAP S1 task assumes a `tests/pkg/femto-container` test; it does not exist upstream.
+- The only RIOT integration is in the author's fork, `bergzand/RIOT`, branch `pr/pkg/femtocontainers` (commit `9827706c`, 2022-02-07). It adds `pkg/femto-container/` (3 files) and the test `tests/pkg_femto-container/`. It was never merged; it is RIOT 2022.01 plus 194 commits.
+- That package downloads the interpreter from `future-proof-iot/Femto-Container` at `f5ca2654`. The newest commit there is `6987a20c` (2022-04-14). The 4 commits in between change only `LICENSE`, the meson build files and `tools/rbpf/instructions.py`; the C sources (`src/`, `include/`) are the same. This library is the implementation from the Femto-Containers paper (arXiv 2106.12553), so every option below runs the same interpreter.
+- The Femto-Container tutorials repo pins RIOT at `bergzand/RIOT` `4a634093`. That commit no longer exists on GitHub, so the tutorials cannot be cloned as they are.
+- Latest RIOT release: `2026.10` (tag commit `78acd33c`). It has the `native32` and `native64` boards (there is no plain `native` board folder any more), `EXTERNAL_PKG_DIRS`, and automatic patching of packages from `pkg/<name>/patches/` (`pkg/pkg.mk`).
+- RIOT `master` on 2026-12-17: `5b360d1d` (2027.01 in development).
 
-**What we chose and why:**
+**Options we looked at:**
+1. **RIOT 2026.10 release, and we add the Femto-Container package ourselves** (how and where: DEC-004). Good: tested, fixed, current toolchain support, current boards for Renode (S7) and real hardware (S8). Bad: we port the package and its test from the 2022 fork, and the old test may need updates for API changes since 2022 (for example `xtimer`). Not built yet, so it is unproven.
+2. **RIOT `master` at a fixed commit, and we add the package ourselves.** Same port work as option 1. Gives nothing for Femto-Containers that 2026.10 lacks, and is less tested.
+3. **The fork branch `bergzand/RIOT` `pr/pkg/femtocontainers` at `9827706c`.** Good: package and test already there, as the authors used them. Bad: RIOT from early 2022, which may not build with a 2026 host compiler and Python; old board support for S7/S8; an unmerged branch that could be deleted at any time (as the tutorials' commit was), so we would need our own copy.
+4. **RIOT PR #19372, "rBPF: Initial include of small virtual machine"** (`bergzand:pr/rbpf_initial`, open since 2023-03). A different, newer VM in RIOT's own tree, not the paper's Femto-Container. Not merged, so it can still change. We did not study it further.
 
-**What it costs us:**
+**What we chose and why:** Not decided yet. Proposal: **option 1, RIOT 2026.10.** The interpreter we change is the same in every option, so the choice is really about the rest of RIOT. A current release gives us a working toolchain on today's Linux and current Cortex-M boards for S7 and S8. The port is small (3 package files and one test app).
 
-**When to look at this again:**
+**What it costs us:** We own the Femto-Container package and its test (not upstream). Our results are on newer RIOT than the paper, so measured numbers (S8) may differ from the paper for reasons outside the interpreter.
+
+**When to look at this again:** If the port does not build and run on `native64` within S1 (issue #7), fall back to option 3 for S1–S3 and write a new decision. Do not move to a newer RIOT release without a new decision.
 
 ---
 
